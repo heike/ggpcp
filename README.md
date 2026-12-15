@@ -458,34 +458,23 @@ steps.
 ### Interactive usage with `plotly`
 
 The package is providing functionality for interactive use with plotly.
-Click on the chart below to open the plot in a separate html document.
-XXX get the link to the documentation
+Click on the chart below to [open the interactive version of the
+plot](https://heike.github.io/ggpcp/articles/interactive.html) in a
+separate html document.
 
 ``` r
 library(plotly)
-library(htmlwidgets)
-library(chromote)
-options(chromote.headless = "new")
-flea_plotly <- highlight_key(flea_pcp, ~pcp_id)
-p <- flea_plotly  |>
-  ggplot(aes_pcp()) + 
-    geom_pcp_axes() + 
-    geom_pcp(aes(colour = species, label = pcp_id))
+p <- highlight_key(flea_pcp, ~pcp_id) |>
+  ggplot(aes_pcp()) +
+  geom_pcp_axes() +
+  geom_pcp(aes(colour = species, label = pcp_id)) +
+  theme_pcp()
 
-pp <- ggplotly(p) 
-highlight(pp, on="plotly_hover") 
+pp <- ggplotly(p) |> pcp_hover()
 ```
 
-![](man/figures/unnamed-chunk-8-1.png)<!-- --> <!--
-
-``` r
-htmltools::tags$iframe("inst/pp.html")
-```
-
-```{=html}
-<iframe>inst/pp.html</iframe>
-```
--->
+[![Interactive plotly version of the flea
+plot](man/figures/plotly-flea.png)](https://heike.github.io/ggpcp/articles/interactive.html)
 
 # Related work
 

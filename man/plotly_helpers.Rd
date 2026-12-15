@@ -2,6 +2,7 @@
 % Please edit documentation in R/geom2plotly.r
 \name{plotly_helpers}
 \alias{plotly_helpers}
+\alias{pcp_hover}
 \alias{to_basic.GeomPcp}
 \alias{to_basic.GeomPcp_axes}
 \alias{to_basic.GeomPcp_labels}
@@ -9,6 +10,13 @@
 \alias{prefix_class}
 \title{Plotly helpers}
 \usage{
+pcp_hover(
+  pp,
+  color = NULL,
+  opacity_dim = getOption("opacityDim", 0.2),
+  tol = 3
+)
+
 \method{to_basic}{GeomPcp}(data, prestats_data, layout, params, p, ...)
 
 \method{to_basic}{GeomPcp_axes}(data, prestats_data, layout, params, p, ...)
@@ -18,6 +26,8 @@
 \method{to_basic}{GeomPcp_boxes}(data, prestats_data, layout, params, p, ...)
 
 prefix_class(x, y)
+
+\method{to_basic}{GeomPcp}(data, prestats_data, layout, params, p, ...)
 }
 \description{
 Helper functions to make it easier to automatically create plotly charts
@@ -35,8 +45,8 @@ p <- flea_plotly  |>
   ggplot(aes_pcp()) +
   geom_pcp_axes() +
   geom_pcp(aes(colour = species, label = pcp_id))
-pp <- ggplotly(p)
-highlight(pp, on="plotly_hover")
+pp <- ggplotly(p, tooltip = "hovertext")
+pp |> pcp_hover()
 
 }
 \keyword{internal}

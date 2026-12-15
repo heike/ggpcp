@@ -6,7 +6,7 @@ output: github_document
  [![R-CMD-check](https://github.com/heike/ggpcp/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/heike/ggpcp/actions/workflows/R-CMD-check.yaml)
  
 ```{r setup, echo=FALSE}
-knitr::opts_chunk$set(echo = TRUE, fig.path = "man/figures/")
+knitr::opts_chunk$set(echo = TRUE, fig.path = "man/figures/", webshot = "webshot2")
 ```
 
 # ggpcp
@@ -419,28 +419,29 @@ Along the x-axis the number of clusters are plotted with one pcp axis each, from
 
 ### Interactive usage with `plotly`
 
-The package is providing functionality for interactive use with plotly. Click on the chart below to open the plot in a separate html document. XXX get the link to the documentation
+The package is providing functionality for interactive use with plotly. Click on the chart below to [open the interactive version of the plot](https://heike.github.io/ggpcp/articles/interactive.html) in a separate html document. 
 
-```{r message=FALSE}
+
+```{r message = FALSE}
 library(plotly)
-library(htmlwidgets)
-library(chromote)
-options(chromote.headless = "new")
-flea_plotly <- highlight_key(flea_pcp, ~pcp_id)
-p <- flea_plotly  |>
-  ggplot(aes_pcp()) + 
-    geom_pcp_axes() + 
-    geom_pcp(aes(colour = species, label = pcp_id))
+p <- highlight_key(flea_pcp, ~pcp_id) |>
+  ggplot(aes_pcp()) +
+  geom_pcp_axes() +
+  geom_pcp(aes(colour = species, label = pcp_id)) +
+  theme_pcp()
 
-pp <- ggplotly(p) 
-highlight(pp, on="plotly_hover") 
+pp <- ggplotly(p) |> pcp_hover()
 ```
-<!--
-```{r}
-htmltools::tags$iframe("inst/pp.html")
-```
--->
 
+```{r plotly-screenshot, include = FALSE}
+tmp <- tempfile(fileext = ".html")
+htmlwidgets::saveWidget(pp, tmp, selfcontained = FALSE,
+                        libdir = file.path(tempdir(), "lib"))
+invisible(webshot2::webshot(tmp, "man/figures/plotly-flea.png",
+                            vwidth = 800, vheight = 500, delay = 1))
+```
+
+[![Interactive plotly version of the flea plot](man/figures/plotly-flea.png)](https://heike.github.io/ggpcp/articles/interactive.html)
 
 # Related work
 

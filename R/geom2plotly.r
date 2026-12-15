@@ -2,6 +2,7 @@
 #' @title Plotly helpers
 #' @export
 #' @importFrom plotly to_basic
+#' @importFrom htmlwidgets onRender
 #' @description Helper functions to make it easier to automatically create plotly charts
 #' @export
 #' @examples
@@ -101,11 +102,18 @@ function(el, x, opts) {
 #' @rdname plotly_helpers
 #' @export
 to_basic.GeomPcp <- function(data, prestats_data, layout, params, p, ...) {
-   data$hovertext <- paste0(as.character(data$x_plotlyDomain), ": ", data$value)
-
-   data <- data[order(data[["x"]]), ]
-   prefix_class(data, "GeomPath")
+  x <- NULL
+  yend <- NULL
+  aw <- params$axiswidth %||% c(0, 0.1)
+  w  <- ifelse(data$class == "factor", aw[2], aw[1])
+  left  <- transform(data, x = x - w)              # y   = entry height
+  right <- transform(data, x = x + w, y = yend)    # yend = exit height
+  data <- rbind(left, right)
+  data <- data[order(data$group, data$x), ]
+  data$hovertext <- paste0(data$x_plotlyDomain, ": ", data$value)
+  prefix_class(data, "GeomPath")
 }
+
 
 
 
@@ -134,18 +142,5 @@ prefix_class <- function(x, y) {
   structure(x, class = unique(c(y, class(x))))
 }
 
-
-#' @rdname plotly_helpers
-#' @export
-to_basic.GeomPcp <- function(data, prestats_data, layout, params, p, ...) {
-  aw <- params$axiswidth %||% c(0, 0.1)
-  w  <- ifelse(data$class == "factor", aw[2], aw[1])
-  left  <- transform(data, x = x - w)              # y   = entry height
-  right <- transform(data, x = x + w, y = yend)    # yend = exit height
-  data <- rbind(left, right)
-  data <- data[order(data$group, data$x), ]
-  data$hovertext <- paste0(data$x_plotlyDomain, ": ", data$value)
-  prefix_class(data, "GeomPath")
-}
 
 
